@@ -155,9 +155,9 @@ coverage: test report-coverage ## check code coverage
 report-coverage: test ## Report summary of coverage to stdout, and generate HTML, XML coverage report
 
 report-coverage-to-codecov: report-coverage ## use codecov.io for PR-scoped code coverage reports
-	@curl -Os https://uploader.codecov.io/latest/linux/codecov
+	@curl -Os https://cli.codecov.io/latest/linux/codecov
 	@chmod +x codecov
-	@./codecov --file coverage/lcov.info --nonZero
+	@./codecov upload-process --disable-search --file coverage/lcov.info --fail-on-error
 
 update_apt: .make/apt_updated
 
